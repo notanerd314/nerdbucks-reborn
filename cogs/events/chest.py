@@ -27,7 +27,7 @@ class Chest(discord.Cog):
 
         if message.channel.id != CHANNEL_ID:
             return
-        print(message.content.replace(" ", "").lower().strip())
+
         if message.content.replace(" ", "").lower().strip() == SECRET_CODE:
             await self.spawn_chest()
 
