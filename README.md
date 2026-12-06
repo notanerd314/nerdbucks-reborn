@@ -12,7 +12,7 @@ A Discord economy bot built with [Py-cord](https://pycord.dev) and SQLite. Earn 
 | `/deposit <amount>` | Deposit money into your bank |
 | `/withdraw <amount>` | Withdraw money from your bank |
 | `/transfer <user> <amount>` | Transfer money to someone else |
-| `/work` | Work (minigames: trivia, code breaker, package sorting) to earn money |
+| `/work` | Work (minigames: trivia, album cover quiz, package sorting) to earn money |
 | `/beg` | Convince an AI to give you free money |
 | `/rob <user>` | Rob someone |
 | `/heist <user>` | Start a bank heist |

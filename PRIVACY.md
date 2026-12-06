@@ -25,6 +25,9 @@ NerdBucks uses Groq to process the text you type into the `/beg` command. Only t
 
 Groq processes this text under its own privacy policy and data handling practices, which NerdBucks does not control. See https://groq.com/privacy-policy/.
 
+### 4.2. Apple iTunes Search API
+The `/work` album quiz looks up album covers through Apple's public iTunes Search API. Only artist names from a fixed list are sent. No user data is sent. Discord, not NerdBucks, loads the cover images for you.
+
 ## 5. Data Deletion
 To ask what is stored about you or to have it deleted, contact the bot operator. Requests will be handled within 30 days. There is no automated export or deletion feature.
 
