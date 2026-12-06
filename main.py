@@ -15,8 +15,9 @@ bot = discord.Bot()
 # Bot loader
 def get_extensions():
     return [
-        f"cogs.{file[:-3]}"
-        for file in os.listdir("cogs")
+        os.path.join(root, file)[:-3].replace(os.sep, ".")
+        for root, _, files in os.walk("cogs")
+        for file in files
         if file.endswith(".py") and not file.startswith("_")
     ]
 

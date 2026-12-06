@@ -1,6 +1,6 @@
 import discord
 
-class Events(discord.Cog):
+class Debug(discord.Cog):
     def __init__(self, bot):
         self.bot = bot
 
@@ -9,4 +9,4 @@ class Events(discord.Cog):
         print("[NerdBucks is ready!]")
 
 def setup(bot: discord.Bot):
-    bot.add_cog(Events(bot))
+    bot.add_cog(Debug(bot))
