@@ -27,10 +27,9 @@ class Chest(discord.Cog):
 
         if message.channel.id != CHANNEL_ID:
             return
-
+        print(message.content.replace(" ", "").lower().strip())
         if message.content.replace(" ", "").lower().strip() == SECRET_CODE:
-            # spawn lootbox
-            pass
+            await self.spawn_chest()
 
         self.messages += 1
         self.users.add(message.author.id)
@@ -55,8 +54,7 @@ class Chest(discord.Cog):
         print(f"[Chest] The chance of spawning is {chance * 100}%")
 
         if random.random() < chance:
-            # spawn chest here
-            pass
+            await self.spawn_chest()
 
     async def spawn_chest(self):
         channel: discord.TextChannel = self.bot.get_channel(CHANNEL_ID) # type: ignore

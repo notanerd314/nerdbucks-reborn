@@ -88,7 +88,7 @@ class KeyView(DesignerView):
                     Section(
                         TextDisplay(
                             "# Chest Opened\n"
-                            f"<@{self.user}> has found a **Pirate Token** from the Chest!"
+                            f"<@{self.user}> has found a **Pirate Token** from the Chest!\n"
                             f"They can now reset all of their cooldowns across commands!"
                         ),
                         accessory=Thumbnail("https://raw.githubusercontent.com/notanerd314/notanerd314/refs/heads/main/Nerdy%20Golden%20Sunburst%20Emblem.png")
@@ -99,7 +99,7 @@ class KeyView(DesignerView):
                     Section(
                         TextDisplay(
                             "# Chest Opened\n"
-                            f"<@{self.user}> unlocked the chest and recieved {self.prize} {NERDBUCKS}"
+                            f"<@{self.user}> unlocked the chest and recieved {self.prize} {NERDBUCKS}\n"
                             f"Sorry mate, you were too late."
                         ),
                         accessory=Thumbnail("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlrKXizN3mYmm0RijV5anNBS3GmO_DrQ9V6dF6yIzhBOp9GB6n3RcGy6s&s=10")
