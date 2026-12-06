@@ -10,7 +10,10 @@ from dotenv import load_dotenv
 load_dotenv()
 
 OWNER = int(os.getenv("OWNER", "0"))
-bot = discord.Bot()
+
+intents = discord.Intents.default()
+intents.message_content = True
+bot = discord.Bot(intents=intents)
 
 # Bot loader
 def get_extensions():
