@@ -73,7 +73,7 @@ class KeyView(DesignerView):
             db.change_amount(
                 self.user,
                 self.prize,
-                "bank"
+                "wallet"
             )
 
         self.clear_items()
