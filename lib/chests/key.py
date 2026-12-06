@@ -31,10 +31,9 @@ REWARDS = [
 
 WEIGHTS = [60, 25, 10, 3, 1.5]
 
-
 class KeyView(DesignerView):
     def __init__(self):
-        super().__init__(timeout=600)
+        super().__init__(timeout=None)
 
         self.opened = False
         self.user: int | None = None
