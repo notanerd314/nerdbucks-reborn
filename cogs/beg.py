@@ -35,7 +35,7 @@ BEG_PERSONALITIES: dict = {
             "obviously effortless submissions."
         ),
         "description": "A tough judge who's still willing to pay.",
-        "image_url": "https://placehold.co/256x256?text=Strict",
+        "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOKNVVs6sELurHsWyOiByPd-jneIWn0r63L175YZPtHw&s=10",
     },
     "normal": {
         "prompt": (
@@ -46,7 +46,7 @@ BEG_PERSONALITIES: dict = {
             f"Reserve 0 {NERDBUCKS} for submissions with practically no effort."
         ),
         "description": "An ordinary person with money to spare.",
-        "image_url": "https://placehold.co/256x256?text=Normal",
+        "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQZ7LNjVJviJ-R2DvcWby5Lbk6ui5JGG0b0ahQEp0hig&s=10",
     },
     "old": {
         "prompt": (
@@ -58,7 +58,7 @@ BEG_PERSONALITIES: dict = {
             f"Only give 0 {NERDBUCKS} for nearly blank or completely effortless pleas."
         ),
         "description": "An old-fashioned person with a soft spot for manners.",
-        "image_url": "https://placehold.co/256x256?text=Old",
+        "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaDSjMte1xcfF9uZ43aE0Ohm5TdSEIIBstkzzFjV0Agw&s=10",
     },
     "annoyed": {
         "prompt": (
@@ -69,7 +69,7 @@ BEG_PERSONALITIES: dict = {
             f"few pity dollars. Give 0 {NERDBUCKS} only if the player barely tries."
         ),
         "description": "An irritated person who might pay you to leave.",
-        "image_url": "https://placehold.co/256x256?text=Annoyed",
+        "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXfSSKQn5-0bZ7tHostwTav-G73KhWBJEfBFMmNMWrR059GwLHXfF7znA&s=10",
     },
     "gullible": {
         "prompt": (
@@ -80,7 +80,7 @@ BEG_PERSONALITIES: dict = {
             f"Give 0 {NERDBUCKS} only for an empty or completely effortless plea."
         ),
         "description": "An easy target for a convincing sob story.",
-        "image_url": "https://placehold.co/256x256?text=Gullible",
+        "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjytsB_CAPDBDjDD_UULcZtyRaqV7A0M1vykOWGS6QRw&s=10",
     },
     "rich_strict": {
         "prompt": (
@@ -92,7 +92,7 @@ BEG_PERSONALITIES: dict = {
             "the player makes practically no effort."
         ),
         "description": "A billionaire who expects premium entertainment.",
-        "image_url": "https://placehold.co/256x256?text=Rich+Strict",
+        "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDhb33GjLxvEPwJLNTg0-MbQ-DCBPnRkxDkDZxEHVrhA&s",
     },
     "rich_generous": {
         "prompt": (
@@ -104,7 +104,7 @@ BEG_PERSONALITIES: dict = {
             "completely effortless submissions."
         ),
         "description": "A billionaire who throws money at basically anything.",
-        "image_url": "https://placehold.co/256x256?text=Rich+Generous",
+        "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOiBLumtKtE4a5sNpR6k9iBrcpe2_0uTfz1Gfmwj-lsw&s=10",
     },
     "old_dude": {
         "prompt": (
@@ -116,7 +116,7 @@ BEG_PERSONALITIES: dict = {
             "or completely effortless plea."
         ),
         "description": "A chill old dude who enjoys a good laugh.",
-        "image_url": "https://placehold.co/256x256?text=Old+Dude",
+        "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFDUef7ZmrBZqAVd19v-DxMMourp4V6T98N7X15b8HRA&s=10",
     },
 }
 
