@@ -7,7 +7,7 @@ from lib import database as db
 from lib.emojis import NERDBUCKS
 from lib import util
 
-import lib.jobs.guess_number as guess_number
+import lib.jobs.code_breaker as code_breaker
 import lib.jobs.package_sorter as package_sorter
 import lib.jobs.trivia as trivia
 
@@ -34,7 +34,7 @@ class Work(commands.Cog):
 
         game = random.choice(
             (
-                guess_number.main,
+                code_breaker.main,
                 package_sorter.main,
                 trivia.main,
             )

@@ -14,11 +14,22 @@ from discord.ui import (
 )
 
 
+# Friendlier OpenTDB categories: general knowledge, film, music, TV,
+# video games, sports, geography, history.
+CATEGORIES = [9, 11, 12, 14, 15, 21, 22, 23]
+PAY_PER_CORRECT = (60, 90)
+PERFECT_BONUS = 100
+
+
 def fetch_questions(amount: int = 5) -> list[dict[str, str | list[str]]]:
     """Fetch and normalize mixed multiple-choice and true/false questions."""
     response = requests.get(
         "https://opentdb.com/api.php",
-        params={"amount": amount, "difficulty": random.choice(["easy", "medium"])},
+        params={
+            "amount": amount,
+            "difficulty": "easy",
+            "category": random.choice(CATEGORIES),
+        },
         timeout=10,
     )
     response.raise_for_status()
@@ -98,7 +109,7 @@ class TriviaView(DesignerView):
         question = self.questions[question_index]
         if selected_answer == question["answer"]:
             self.correct += 1
-            self.pay += random.randint(90, 125)
+            self.pay += random.randint(*PAY_PER_CORRECT)
         else:
             self.incorrect += 1
 
@@ -108,6 +119,8 @@ class TriviaView(DesignerView):
         await interaction.response.edit_message(view=self)
 
         if self.question_index >= len(self.questions):
+            if self.correct == len(self.questions):
+                self.pay += PERFECT_BONUS
             if not self.result.done():
                 self.result.set_result(self.pay)
             self.stop()

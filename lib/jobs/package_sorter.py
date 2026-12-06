@@ -15,6 +15,10 @@ import json
 with open("lib/jobs/package_sorter.json", "r") as f:
     ITEMS = json.load(f)
 
+PAY_PER_CORRECT = (35, 50)
+PENALTY_PER_WRONG = (20, 30)
+
+
 class PackageSorterView(DesignerView):
     def __init__(self, ctx: discord.ApplicationContext):
         # Disable the built-in timeout; we manage the 15-second timer ourselves.
@@ -67,10 +71,10 @@ class PackageSorterView(DesignerView):
 
         if chosen == self.correct_category:
             self.correct += 1
-            self.pay += random.randint(50, 85)
+            self.pay += random.randint(*PAY_PER_CORRECT)
         else:
             self.incorrect += 1
-            self.pay = max(0, self.pay - random.randint(25, 40))
+            self.pay = max(0, self.pay - random.randint(*PENALTY_PER_WRONG))
 
         self.clear_items()
         self.add_item(self.build())
