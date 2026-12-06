@@ -35,8 +35,8 @@ class Work(commands.Cog):
         game = random.choice(
             (
                 album_quiz.main,
-                # package_sorter.main,
-                # trivia.main,
+                package_sorter.main,
+                trivia.main,
             )
         )
 
