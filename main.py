@@ -11,9 +11,9 @@ load_dotenv()
 
 OWNER = int(os.getenv("OWNER", "0"))
 
-intents = discord.Intents.default()
-intents.message_content = True
-bot = discord.Bot(intents=intents)
+# intents = discord.Intents.default()
+# intents.message_content = True
+bot = discord.Bot()
 
 # Bot loader
 def get_extensions():
