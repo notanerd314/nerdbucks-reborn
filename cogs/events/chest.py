@@ -1,3 +1,4 @@
+import asyncio
 import discord
 from discord.ext import tasks
 import random
@@ -7,6 +8,7 @@ from lib.constants import GENERAL_CHANNEL_ID
 
 SECRET_CODE = "karanandmandoaredumbasses"
 VARIANTS = [KeyView]
+EXPIRE_SECONDS = 8 * 60  # unclaimed chests are deleted after this long
 
 class Chest(discord.Cog):
     def __init__(self, bot: discord.Bot):
@@ -14,11 +16,14 @@ class Chest(discord.Cog):
 
         self.messages = 0
         self.users: set[int] = set()
+        self.expiry_tasks: set[asyncio.Task] = set()
 
         self.activity_check.start()
 
     def cog_unload(self):
         self.activity_check.cancel()
+        for task in self.expiry_tasks:
+            task.cancel()
 
     @discord.Cog.listener()
     async def on_message(self, message: discord.Message):
@@ -63,7 +68,23 @@ class Chest(discord.Cog):
             channel = await self.bot.fetch_channel(GENERAL_CHANNEL_ID)
 
         view = random.choice(VARIANTS)()
-        await channel.send(view=view)
+        message = await channel.send(view=view)
+
+        task = asyncio.create_task(self.expire_chest(message, view))
+        self.expiry_tasks.add(task)
+        task.add_done_callback(self.expiry_tasks.discard)
+
+    async def expire_chest(self, message: discord.Message, view):
+        await asyncio.sleep(EXPIRE_SECONDS)
+
+        if view.opened:
+            return
+
+        view.stop()
+        try:
+            await message.delete()
+        except discord.HTTPException:
+            pass  # already deleted or no permission
 
     @activity_check.before_loop
     async def before_activity_check(self):
