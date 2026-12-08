@@ -14,7 +14,7 @@ from discord.ui import (
 )
 
 import lib.database as db
-import lib.emojis as emojis
+import lib.constants as constants
 import lib.util as util
 
 
@@ -358,8 +358,8 @@ class HeistResultView(DesignerView):
                 TextDisplay("# Bank Heist Successful"),
                 TextDisplay(
                     f"{primary}\n\n"
-                    f"**Total stolen:** {self.total:,} {emojis.NERDBUCKS}\n"
-                    f"**Per crew member:** {self.share:,} {emojis.NERDBUCKS}"
+                    f"**Total stolen:** {self.total:,} {constants.NERDBUCKS}\n"
+                    f"**Per crew member:** {self.share:,} {constants.NERDBUCKS}"
                 ),
                 Separator(),
                 MediaGallery(
@@ -377,8 +377,8 @@ class HeistResultView(DesignerView):
             TextDisplay("# Bank Heist Failed"),
             TextDisplay(
                 f"{primary}\n\n"
-                f"**Total lost:** {self.total:,} {emojis.NERDBUCKS}\n"
-                f"**Per crew member:** {self.share:,} {emojis.NERDBUCKS}"
+                f"**Total lost:** {self.total:,} {constants.NERDBUCKS}\n"
+                f"**Per crew member:** {self.share:,} {constants.NERDBUCKS}"
             ),
             Separator(),
             MediaGallery(

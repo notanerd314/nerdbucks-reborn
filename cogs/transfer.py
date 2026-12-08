@@ -2,7 +2,7 @@ import discord
 from discord.ext import commands
 from discord.ui import Container, DesignerView, TextDisplay
 from lib import database as db
-from lib.emojis import NERDBUCKS
+from lib.constants import NERDBUCKS
 
 
 class Transfer(commands.Cog):

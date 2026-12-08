@@ -11,7 +11,7 @@ from discord.ui import (
     button,
 )
 from lib import database as db
-from lib.emojis import NERDBUCKS
+from lib.constants import NERDBUCKS
 
 
 class BalanceViewActions(ActionRow):

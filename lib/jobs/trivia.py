@@ -3,7 +3,7 @@ import html
 import random
 import requests
 import discord
-from lib.emojis import NERDBUCKS
+from lib.constants import NERDBUCKS
 from discord.ui import (
     DesignerView,
     Container,

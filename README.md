@@ -61,7 +61,7 @@ python main.py
 ```
 main.py          Bot entry point, cog loader, /dev commands
 cogs/            One file per slash command; cogs/events/ for event listeners
-lib/             Shared code: database, emojis, utilities
+lib/             Shared code: database, constants, utilities
 lib/jobs/        /work minigames
 lib/chests/      Chest spawning minigames
 db/              SQLite database (db.sqlite3) and migrations/

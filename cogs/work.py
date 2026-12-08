@@ -4,7 +4,7 @@ import random
 import discord
 from discord.ext import commands
 from lib import database as db
-from lib.emojis import NERDBUCKS
+from lib.constants import NERDBUCKS
 from lib import util
 
 import lib.jobs.album_quiz as album_quiz

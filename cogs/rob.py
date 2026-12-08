@@ -10,7 +10,7 @@ from discord.ui import (
     MediaGallery,
     Separator
 )
-from lib import emojis
+from lib import constants
 from lib import util
 
 MESSAGES = {
@@ -78,7 +78,7 @@ class RobView(DesignerView):
                     Separator(),
                     TextDisplay(
                         f"**Rolled a** {self.dice} 🎲 \n"
-                        f"**Stole** {self.amount} {emojis.NERDBUCKS}"
+                        f"**Stole** {self.amount} {constants.NERDBUCKS}"
                     ),
                     MediaGallery(
                         discord.MediaGalleryItem("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9cqfES8cfJwrFyIR0K-shi7U3YGQqyFUnTJvtPXYnRbcJxVv-LeyGdWw&s=10")
@@ -95,7 +95,7 @@ class RobView(DesignerView):
                     Separator(),
                     TextDisplay(
                         f"**Rolled a** {self.dice} 🎲 \n"
-                        f"**Lost** {self.amount} {emojis.NERDBUCKS}"
+                        f"**Lost** {self.amount} {constants.NERDBUCKS}"
                     ),
                     MediaGallery(
                         discord.MediaGalleryItem("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREZs7vt-Z2mSpS_bCT8XCvM_g869ckJUkvlM2AV2mslQ&s=10")

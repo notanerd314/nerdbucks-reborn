@@ -6,7 +6,7 @@ import json
 import traceback
 
 from lib import database as db
-from lib.emojis import NERDBUCKS
+from lib.constants import NERDBUCKS
 from lib import util
 from groq import AsyncGroq
 

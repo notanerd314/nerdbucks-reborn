@@ -4,7 +4,7 @@ import re
 
 import discord
 import requests
-from lib.emojis import NERDBUCKS
+from lib.constants import NERDBUCKS
 from discord.ui import (
     ActionRow,
     Button,

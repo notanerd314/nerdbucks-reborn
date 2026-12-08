@@ -1,6 +1,6 @@
 import asyncio
 import discord
-from lib.emojis import NERDBUCKS
+from lib.constants import NERDBUCKS
 import random
 from discord.ui import (
     DesignerView,
