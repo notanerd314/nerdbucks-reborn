@@ -23,6 +23,6 @@ There are no tests or linter configured. Run from the repo root: paths like `db/
 
 ## Conventions
 
-- **Message Content intent is intentionally disabled** in `main.py` (commented out) because the bot doesn't have Discord's approval yet. Enabling it without approval crashes the bot. Don't uncomment it.
+- **Message Content intent is enabled** in `main.py` (`intents.message_content = True`) and approved by Discord. It must also stay toggled on in the Developer Portal, or the bot crashes on startup. Reading content is allowed, but never store or log it (see PRIVACY.md).
 - Commit messages for this project are prefixed with `[skip deploy]` when the change should not trigger a deploy (e.g. docs-only changes).
 - [PRIVACY.md](PRIVACY.md) makes specific claims (message content is never stored or logged; only user ID, balances, join date and cooldowns are stored; only `/beg` text is sent to Groq). Keep code consistent with it, and update it if data handling changes.
