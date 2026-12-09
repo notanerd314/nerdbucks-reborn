@@ -2,7 +2,7 @@ import discord
 from discord.ext import commands
 from discord.ui import Container, DesignerView, TextDisplay
 from lib import database as db
-from lib.constants import NERDBUCKS
+from lib.constants import Emojis
 
 
 class Transfer(commands.Cog):
@@ -52,7 +52,7 @@ class Transfer(commands.Cog):
             Container(
                 TextDisplay(
                     "# Transfer Successful\n"
-                    f"Successfully transferred **{amount:,} {NERDBUCKS}** from your wallet "
+                    f"Successfully transferred **{amount:,} {Emojis.NERDBUCKS}** from your wallet "
                     f"to {user.mention}'s wallet."
                 )
             )

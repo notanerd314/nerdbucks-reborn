@@ -4,7 +4,7 @@ import re
 
 import discord
 import requests
-from lib.constants import NERDBUCKS
+from lib.constants import Emojis
 from discord.ui import (
     ActionRow,
     Button,
@@ -15,9 +15,9 @@ from discord.ui import (
     TextDisplay,
 )
 
-ROUNDS = 5
-PAY_PER_CORRECT = (60, 90)
-PERFECT_BONUS = 100
+ROUNDS = 8
+PAY_PER_CORRECT = (40, 50)
+PERFECT_BONUS = 40
 
 # Artists whose covers people would recognise. Names must match how
 # Apple lists the artist (checked against the iTunes Search API).
@@ -200,7 +200,7 @@ class AlbumQuizView(DesignerView):
         return (
             f"✅ **Correct:** {self.correct}    "
             f"❌ **Incorrect:** {self.incorrect}    "
-            f"💵 **Pay:** {self.pay} {NERDBUCKS}"
+            f"💵 **Pay:** {self.pay} {Emojis.NERDBUCKS}"
         )
 
     def build(self) -> Container:
@@ -220,7 +220,7 @@ class AlbumQuizView(DesignerView):
         container = Container(
             TextDisplay(
                 "# Album Quiz\n"
-                "Welcome to **Phonk Records**! Whose album cover is this?\n"
+                "Welcome to **bbno$ Records**! Whose album cover is this?\n"
                 f"{self.stats()}"
             ),
             Separator(),
@@ -251,7 +251,7 @@ async def main(ctx: discord.ApplicationContext) -> int | None:
     except (requests.RequestException, ValueError, KeyError) as error:
         print(f"Failed to load album covers: {error}")
         await ctx.respond(
-            "my dumbass server lagged and i cant load the album covers, try again",
+            "itunes being a tsundere rn",
             ephemeral=True,
         )
         return

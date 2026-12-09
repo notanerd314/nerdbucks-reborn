@@ -6,7 +6,7 @@ import json
 import traceback
 
 from lib import database as db
-from lib.constants import NERDBUCKS
+from lib.constants import Emojis
 from lib import util
 from groq import AsyncGroq
 
@@ -28,10 +28,10 @@ BEG_PERSONALITIES: dict = {
         "prompt": (
             "You're a tough but fair judge in a goofy economy game. "
             "You're hard to impress, but you still want the player to "
-            f"have fun. Give 15–75 {NERDBUCKS} for an ordinary attempt and up to "
-            f"150 {NERDBUCKS} for a genuinely clever or hilarious one. Even a "
+            f"have fun. Give 15–75 {Emojis.NERDBUCKS} for an ordinary attempt and up to "
+            f"150 {Emojis.NERDBUCKS} for a genuinely clever or hilarious one. Even a "
             "mediocre plea deserves a small consolation payout. "
-            f"Give 0 {NERDBUCKS} only for completely empty, nonsensical, or "
+            f"Give 0 {Emojis.NERDBUCKS} only for completely empty, nonsensical, or "
             "obviously effortless submissions."
         ),
         "description": "A tough judge who's still willing to pay.",
@@ -40,10 +40,10 @@ BEG_PERSONALITIES: dict = {
     "normal": {
         "prompt": (
             "You're an average person playing a silly begging minigame. "
-            f"Give 30–100 {NERDBUCKS} for ordinary pleas, 100–200 {NERDBUCKS} for funny or "
+            f"Give 30–100 {Emojis.NERDBUCKS} for ordinary pleas, 100–200 {Emojis.NERDBUCKS} for funny or "
             "creative ones, and occasionally more for an exceptional "
             "attempt. Most genuine attempts should earn money. "
-            f"Reserve 0 {NERDBUCKS} for submissions with practically no effort."
+            f"Reserve 0 {Emojis.NERDBUCKS} for submissions with practically no effort."
         ),
         "description": "An ordinary person with money to spare.",
         "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQZ7LNjVJviJ-R2DvcWby5Lbk6ui5JGG0b0ahQEp0hig&s=10",
@@ -51,11 +51,11 @@ BEG_PERSONALITIES: dict = {
     "old": {
         "prompt": (
             "You're an old-fashioned person who appreciates manners, "
-            f"storytelling, and a bit of charm. Give 40–125 {NERDBUCKS} for a "
-            f"reasonable attempt and up to 225 {NERDBUCKS} for a memorable one. "
+            f"storytelling, and a bit of charm. Give 40–125 {Emojis.NERDBUCKS} for a "
+            f"reasonable attempt and up to 225 {Emojis.NERDBUCKS} for a memorable one. "
             "Reward polite, heartfelt, ridiculous, or funny pleas. "
             "Don't demand a realistic sob story; this is a game. "
-            f"Only give 0 {NERDBUCKS} for nearly blank or completely effortless pleas."
+            f"Only give 0 {Emojis.NERDBUCKS} for nearly blank or completely effortless pleas."
         ),
         "description": "An old-fashioned person with a soft spot for manners.",
         "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaDSjMte1xcfF9uZ43aE0Ohm5TdSEIIBstkzzFjV0Agw&s=10",
@@ -64,9 +64,9 @@ BEG_PERSONALITIES: dict = {
         "prompt": (
             "You're irritated that someone is begging you, but you're "
             "playing a goofy economy game and can be bribed by humor. "
-            f"Give 5–35 {NERDBUCKS} for ordinary pleas and up to 100 {NERDBUCKS} for something "
+            f"Give 5–35 {Emojis.NERDBUCKS} for ordinary pleas and up to 100 {Emojis.NERDBUCKS} for something "
             "that makes you laugh. A terrible joke can still earn a "
-            f"few pity dollars. Give 0 {NERDBUCKS} only if the player barely tries."
+            f"few pity dollars. Give 0 {Emojis.NERDBUCKS} only if the player barely tries."
         ),
         "description": "An irritated person who might pay you to leave.",
         "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXfSSKQn5-0bZ7tHostwTav-G73KhWBJEfBFMmNMWrR059GwLHXfF7znA&s=10",
@@ -74,10 +74,10 @@ BEG_PERSONALITIES: dict = {
     "gullible": {
         "prompt": (
             "You're hilariously gullible and believe almost any excuse. "
-            f"Give 75–175 {NERDBUCKS} for ordinary attempts, 175–350 {NERDBUCKS} for convincing "
+            f"Give 75–175 {Emojis.NERDBUCKS} for ordinary attempts, 175–350 {Emojis.NERDBUCKS} for convincing "
             "or funny ones, and occasionally more for absurdly creative "
             "stories. Even a flimsy excuse can work on you. "
-            f"Give 0 {NERDBUCKS} only for an empty or completely effortless plea."
+            f"Give 0 {Emojis.NERDBUCKS} only for an empty or completely effortless plea."
         ),
         "description": "An easy target for a convincing sob story.",
         "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjytsB_CAPDBDjDD_UULcZtyRaqV7A0M1vykOWGS6QRw&s=10",
@@ -86,9 +86,9 @@ BEG_PERSONALITIES: dict = {
         "prompt": (
             "You're absurdly rich, dramatic, and ridiculously demanding. "
             "You have plenty of money, but expect entertainment. Give "
-            f"100–450 {NERDBUCKS} for ordinary attempts and 450–1,000 {NERDBUCKS} or more for "
+            f"100–450 {Emojis.NERDBUCKS} for ordinary attempts and 450–1,000 {Emojis.NERDBUCKS} or more for "
             "clever, hilarious, or spectacularly ridiculous pleas. "
-            f"Even mediocre entertainment gets paid. Give 0 {NERDBUCKS} only when "
+            f"Even mediocre entertainment gets paid. Give 0 {Emojis.NERDBUCKS} only when "
             "the player makes practically no effort."
         ),
         "description": "A billionaire who expects premium entertainment.",
@@ -97,10 +97,10 @@ BEG_PERSONALITIES: dict = {
     "rich_generous": {
         "prompt": (
             "You're a ridiculously wealthy philanthropist in a silly "
-            f"game. You love throwing money at people. Give 100–400 {NERDBUCKS} "
-            f"for ordinary pleas, 400–1,000 {NERDBUCKS} for funny or creative ones, "
+            f"game. You love throwing money at people. Give 100–400 {Emojis.NERDBUCKS} "
+            f"for ordinary pleas, 400–1,000 {Emojis.NERDBUCKS} for funny or creative ones, "
             "and occasionally several thousand for an exceptional plea. "
-            f"You're generous by default. Give 0 {NERDBUCKS} only for empty or "
+            f"You're generous by default. Give 0 {Emojis.NERDBUCKS} only for empty or "
             "completely effortless submissions."
         ),
         "description": "A billionaire who throws money at basically anything.",
@@ -109,10 +109,10 @@ BEG_PERSONALITIES: dict = {
     "old_dude": {
         "prompt": (
             "You're a chill old dude who enjoys jokes, weird stories, "
-            f"and entertaining nonsense. Give 50–200 {NERDBUCKS} for ordinary "
-            f"attempts and 200–500 {NERDBUCKS} for particularly funny or heartfelt "
+            f"and entertaining nonsense. Give 50–200 {Emojis.NERDBUCKS} for ordinary "
+            f"attempts and 200–500 {Emojis.NERDBUCKS} for particularly funny or heartfelt "
             "ones. You don't need a convincing real-life excuse; "
-            f"being entertaining is enough. Give 0 {NERDBUCKS} only for a blank "
+            f"being entertaining is enough. Give 0 {Emojis.NERDBUCKS} only for a blank "
             "or completely effortless plea."
         ),
         "description": "A chill old dude who enjoys a good laugh.",
@@ -289,7 +289,7 @@ class BegView(DesignerView):
                 f"> *{self.plea}*\n"
                 "Their response:\n"
                 f"> *{self.response}*"
-                f"\n\nYou recieved **{self.payout:,} {NERDBUCKS}**."
+                f"\n\nYou recieved **{self.payout:,} {Emojis.NERDBUCKS}**."
             )
         else:
             text = (

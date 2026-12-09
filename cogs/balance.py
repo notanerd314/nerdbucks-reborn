@@ -11,7 +11,7 @@ from discord.ui import (
     button,
 )
 from lib import database as db
-from lib.constants import NERDBUCKS
+from lib.constants import Emojis
 
 
 class BalanceViewActions(ActionRow):
@@ -73,9 +73,9 @@ class BalanceView(DesignerView):
             ),
             Separator(),
             TextDisplay(
-                f"**Total Net Worth:** {net_worth:,} {NERDBUCKS}\n"
-                f"**Wallet:** {wallet:,} {NERDBUCKS}\n"
-                f"**Bank:** {bank:,} {NERDBUCKS}"
+                f"**Total Net Worth:** {net_worth:,} {Emojis.NERDBUCKS}\n"
+                f"**Wallet:** {wallet:,} {Emojis.NERDBUCKS}\n"
+                f"**Bank:** {bank:,} {Emojis.NERDBUCKS}"
             ),
         )
 

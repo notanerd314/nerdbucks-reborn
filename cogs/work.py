@@ -4,7 +4,7 @@ import random
 import discord
 from discord.ext import commands
 from lib import database as db
-from lib.constants import NERDBUCKS
+from lib.constants import Emojis
 from lib import util
 
 import lib.jobs.album_quiz as album_quiz
@@ -49,7 +49,7 @@ class Work(commands.Cog):
         db.change_amount(ctx.author.id, pay, "wallet")
         db.set_cooldown(ctx.author.id, "work")
 
-        await ctx.followup.send(f"You earned **{pay} {NERDBUCKS}**!")
+        await ctx.followup.send(f"You earned **{pay} {Emojis.NERDBUCKS}**!")
 
 
 def setup(bot: commands.Bot):

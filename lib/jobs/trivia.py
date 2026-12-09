@@ -3,7 +3,7 @@ import html
 import random
 import requests
 import discord
-from lib.constants import NERDBUCKS
+from lib.constants import Emojis
 from discord.ui import (
     DesignerView,
     Container,
@@ -135,7 +135,7 @@ class TriviaView(DesignerView):
                     f"You answered all **{total_questions}** questions.\n"
                     f"✅ **Correct:** {self.correct}       "
                     f"❌ **Incorrect:** {self.incorrect}        "
-                    f"💵 **Pay:** {self.pay} {NERDBUCKS}"
+                    f"💵 **Pay:** {self.pay} {Emojis.NERDBUCKS}"
                 ),
             )
 
@@ -149,7 +149,7 @@ class TriviaView(DesignerView):
                 f"Answer these **{total_questions}** questions below.\n"
                 f"✅ **Correct:** {self.correct}    "
                 f"❌ **Incorrect:** {self.incorrect}    "
-                f"💵 **Pay:** {self.pay} {NERDBUCKS}"
+                f"💵 **Pay:** {self.pay} {Emojis.NERDBUCKS}"
             ),
             Separator(),
             TextDisplay(

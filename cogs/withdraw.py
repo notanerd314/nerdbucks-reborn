@@ -3,7 +3,7 @@ import discord
 from discord.ext import commands
 from discord.ui import Container, DesignerView, TextDisplay
 from lib import database as db
-from lib.constants import NERDBUCKS
+from lib.constants import Emojis
 
 
 class Withdraw(commands.Cog):
@@ -47,7 +47,7 @@ class Withdraw(commands.Cog):
             Container(
                 TextDisplay(
                     "# Withdrawal Successful\n"
-                    f"Successfully withdrew **{amount:,} {NERDBUCKS}** from your bank "
+                    f"Successfully withdrew **{amount:,} {Emojis.NERDBUCKS}** from your bank "
                     "and transferred it to your wallet."
                 )
             )

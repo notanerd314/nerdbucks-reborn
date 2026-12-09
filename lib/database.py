@@ -263,3 +263,53 @@ def transfer_user(
     """, (amount, target))
 
     return True
+
+@can_commit
+def add_item(user_id: int, item_id: str, quantity: int = 1):
+    """Give an user some of an item"""
+    if quantity <= 0:
+        raise ValueError("Quantity must be positive")
+
+    add_user(user_id)
+
+    _conn.execute("""
+        INSERT INTO inventory (user_id, item_id, quantity)
+        VALUES (?, ?, ?)
+        ON CONFLICT (user_id, item_id)
+        DO UPDATE SET quantity = quantity + excluded.quantity
+    """, (user_id, item_id, quantity))
+
+@can_commit
+def remove_item(user_id: int, item_id: str, quantity: int = 1) -> bool:
+    """Take items from an user. Returns whether they had enough."""
+    if quantity <= 0:
+        raise ValueError("Quantity must be positive")
+
+    cursor = _conn.execute("""
+        UPDATE inventory
+        SET quantity = quantity - ?
+        WHERE user_id = ? AND item_id = ? AND quantity >= ?
+    """, (quantity, user_id, item_id, quantity))
+
+    if cursor.rowcount == 0:
+        return False
+
+    _conn.execute("""
+        DELETE FROM inventory
+        WHERE user_id = ? AND item_id = ? AND quantity = 0
+    """, (user_id, item_id))
+
+    return True
+
+@can_commit
+def get_inventory(user_id: int) -> dict[str, int]:
+    """Returns an user's items as {item_id: quantity}"""
+    add_user(user_id)
+
+    cursor = _conn.execute("""
+        SELECT item_id, quantity FROM inventory
+        WHERE user_id = ?
+        ORDER BY item_id
+    """, (user_id,))
+
+    return {row["item_id"]: row["quantity"] for row in cursor.fetchall()}

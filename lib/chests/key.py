@@ -1,5 +1,5 @@
 from lib import database as db
-import lib.constants as constants
+from lib.constants import Emojis, Images
 
 import discord
 import random
@@ -17,11 +17,9 @@ REWARDS = [(100, 200), (200, 400), (400, 600), (777, 777), (999, 999)]  # 999 = 
 WEIGHTS = [60, 25, 10, 3, 1.5]
 
 WRONG_MESSAGES = [
-    "you fucking dumbass that's the wrong emoji",
-    "nope. wrong key. the chest is laughing at you 💀",
-    "bruh. even a blind raccoon would've picked right",
-    "wrong! the chest didn't even budge 🪦",
-    "that's not it chief. try reading next time",
+    "can you read moron?",
+    "better luck next time",
+    "that's embarassing"
 ]
 
 OPEN_LINES = [
@@ -30,16 +28,6 @@ OPEN_LINES = [
     "cracked it open like a pro",
     "wasn't even sweating",
 ]
-
-CLOSED_IMG = (
-    "https://media.printables.com/media/prints/"
-    "df12365e-3162-41da-aed4-3cd905d492b6/images/"
-    "14424305_89234169-7133-4332-8e84-01706bd77bcd_"
-    "d30f2614-8bdc-4565-a66f-c2618edc268a/"
-    "thumbs/inside/1280x960/jpeg/"
-    "fortnite-all-treasure-chest-loot-rewards-explained.webp"
-)
-OPENED_IMG = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlrKXizN3mYmm0RijV5anNBS3GmO_DrQ9V6dF6yIzhBOp9GB6n3RcGy6s&s=10"
 
 
 class KeyView(DesignerView):
@@ -80,10 +68,9 @@ class KeyView(DesignerView):
                 Section(
                     TextDisplay(
                         "# 🎁 A wild chest appeared!\n"
-                        f"Quick, hit the {self.correct} to bust it open before someone else does!\n"
-                        "-# First come, first served. No mercy."
+                        f"Quick, hit {self.correct} to bust it open before someone else does!\n"
                     ),
-                    accessory=Thumbnail(CLOSED_IMG),
+                    accessory=Thumbnail(Images.CLOSED_CHEST),
                 ),
                 ActionRow(*[self.make_button(c) for c in self.choices]),
             )
@@ -91,15 +78,14 @@ class KeyView(DesignerView):
         if self.prize == 999:
             text = (
                 f"🏴‍☠️ **JACKPOT!** <@{self.user}> just pulled a **Pirate Token** out of the chest!\n"
-                "All of their cooldowns are reset. Absolute legend."
+                "They can now use this item to reset their cooldowns from all commands."
             )
-            image = constants.PIRATE_TOKEN
+            image = Images.PIRATE_TOKEN
         else:
             text = (
-                f"<@{self.user}> {random.choice(OPEN_LINES)} and walked away with **{self.prize:,}** {constants.NERDBUCKS}\n"
-                "-# Too slow, everyone else. Better luck next chest."
+                f"<@{self.user}> {random.choice(OPEN_LINES)} and walked away with **{self.prize:,}** {Emojis.NERDBUCKS}\n"
             )
-            image = OPENED_IMG
+            image = Images.OPENED_CHEST
 
         return Container(
             Section(TextDisplay(f"# 💰 Chest Opened!\n{text}"), accessory=Thumbnail(image))

@@ -4,7 +4,7 @@ from discord.ext import tasks
 import random
 
 from lib.chests.key import KeyView
-from lib.constants import GENERAL_CHANNEL_ID
+from lib.constants import Channels
 
 SECRET_CODE = "karanandmandoaredumbasses"
 VARIANTS = [KeyView]
@@ -30,7 +30,7 @@ class Chest(discord.Cog):
         if message.author.bot:
             return
 
-        if message.channel.id != GENERAL_CHANNEL_ID:
+        if message.channel.id != Channels.GENERAL:
             return
 
         if message.content.replace(" ", "").lower().strip() == SECRET_CODE:
@@ -62,10 +62,10 @@ class Chest(discord.Cog):
             await self.spawn_chest()
 
     async def spawn_chest(self):
-        channel: discord.TextChannel = self.bot.get_channel(GENERAL_CHANNEL_ID) # type: ignore
+        channel: discord.TextChannel = self.bot.get_channel(Channels.GENERAL) # type: ignore
 
         if channel is None:
-            channel = await self.bot.fetch_channel(GENERAL_CHANNEL_ID)
+            channel = await self.bot.fetch_channel(Channels.GENERAL)
 
         view = random.choice(VARIANTS)()
         message = await channel.send(view=view)

@@ -1,6 +1,6 @@
 import asyncio
 import discord
-from lib.constants import NERDBUCKS
+from lib.constants import Emojis
 import random
 from discord.ui import (
     DesignerView,
@@ -111,7 +111,7 @@ class PackageSorterView(DesignerView):
             TextDisplay(
                 f"✅ **Correct:** {self.correct}    "
                 f"❌ **Incorrect:** {self.incorrect}    "
-                f"💵 **Pay:** {self.pay} {NERDBUCKS}"
+                f"💵 **Pay:** {self.pay} {Emojis.NERDBUCKS}"
             ),
             Separator(),
         )

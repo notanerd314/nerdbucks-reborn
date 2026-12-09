@@ -3,7 +3,7 @@ import discord
 from discord.ext import commands
 from discord.ui import Container, DesignerView, Separator, TextDisplay
 from lib import database as db
-from lib.constants import NERDBUCKS
+from lib.constants import Emojis
 
 DEPOSIT_FEE = 8
 
@@ -52,13 +52,13 @@ class Deposit(commands.Cog):
             Container(
                 TextDisplay(
                     "# Deposit Successful\n"
-                    f"Successfully deposited **{deposited:,} {NERDBUCKS}** into your bank."
+                    f"Successfully deposited **{deposited:,} {Emojis.NERDBUCKS}** into your bank."
                 ),
                 Separator(),
                 TextDisplay(
-                    f"💵 **Amount:** {amount:,} {NERDBUCKS}\n"
-                    f"📉 **Transaction Fee (8%):** -{fee:,} {NERDBUCKS}\n"
-                    f"🏦 **Deposited:** **{deposited:,} {NERDBUCKS}**"
+                    f"💵 **Amount:** {amount:,} {Emojis.NERDBUCKS}\n"
+                    f"📉 **Transaction Fee (8%):** -{fee:,} {Emojis.NERDBUCKS}\n"
+                    f"🏦 **Deposited:** **{deposited:,} {Emojis.NERDBUCKS}**"
                 ),
             )
         )
