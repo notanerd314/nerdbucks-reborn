@@ -13,8 +13,9 @@ EMOJIS = [
     "⬆️", "🆕", "🛡️", "👑",
 ]
 
-REWARDS = [(100, 200), (200, 400), (400, 600), (777, 777), (999, 999)]  # 999 = Pirate Token
-WEIGHTS = [60, 25, 10, 3, 1.5]
+PIRATE_TOKEN_PRIZE = 999  # sentinel prize value meaning "give a Pirate Token"
+REWARDS = [(100, 200), (200, 400), (400, 600), (777, 777), (PIRATE_TOKEN_PRIZE, PIRATE_TOKEN_PRIZE)]
+WEIGHTS = [40, 28, 16, 9, 7]  # 777 = 9%, Pirate Token = 7%
 
 WRONG_MESSAGES = [
     "can you read moron?",
@@ -23,10 +24,10 @@ WRONG_MESSAGES = [
 ]
 
 OPEN_LINES = [
-    "snatched the loot before anyone could blink",
+    "snatched the loot",
     "had the fastest fingers in the west",
-    "cracked it open like a pro",
-    "wasn't even sweating",
+    "cracked the chest open",
+    "opened the chest harder than your mom's ass",
 ]
 
 
@@ -55,7 +56,9 @@ class KeyView(DesignerView):
         low, high = random.choices(REWARDS, weights=WEIGHTS, k=1)[0]
         self.prize = random.randint(low, high)
 
-        if self.prize != 999:
+        if self.prize == PIRATE_TOKEN_PRIZE:
+            db.add_item(self.user, "pirate_token")
+        else:
             db.change_amount(self.user, self.prize, "wallet")
 
         self.clear_items()
@@ -75,7 +78,7 @@ class KeyView(DesignerView):
                 ActionRow(*[self.make_button(c) for c in self.choices]),
             )
 
-        if self.prize == 999:
+        if self.prize == PIRATE_TOKEN_PRIZE:
             text = (
                 f"🏴‍☠️ **JACKPOT!** <@{self.user}> just pulled a **Pirate Token** out of the chest!\n"
                 "They can now use this item to reset their cooldowns from all commands."

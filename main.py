@@ -13,7 +13,7 @@ OWNER = int(os.getenv("OWNER", "0"))
 
 intents = discord.Intents.default()
 intents.message_content = True
-bot = discord.Bot()
+bot = discord.Bot(intents=intents)
 
 # Bot loader
 def get_extensions():

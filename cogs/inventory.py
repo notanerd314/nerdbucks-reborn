@@ -112,6 +112,5 @@ class Inventory(commands.Cog):
             )
         )
 
-
 def setup(bot: commands.Bot):
     bot.add_cog(Inventory(bot))

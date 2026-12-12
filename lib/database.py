@@ -178,6 +178,15 @@ def set_cooldown(user_id: int, action_id: str):
     """, (user_id, action_id))
 
 @can_commit
+def reset_all_cooldowns(user_id: int):
+    """Resets all cooldowns for an user. Returns how many were cleared."""
+    cursor = _conn.execute("""
+        DELETE FROM cooldowns WHERE user_id = ?
+    """, (user_id,))
+
+    return cursor.rowcount
+
+@can_commit
 def get_cooldown(user_id: int, action_id: str):
     """Gets a cooldown for an user"""
     add_user(user_id)

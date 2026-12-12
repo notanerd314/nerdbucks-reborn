@@ -6,7 +6,7 @@ import random
 from lib.chests.key import KeyView
 from lib.constants import Channels
 
-SECRET_CODE = "karanandmandoaredumbasses"
+SECRET_CODE = "spawnachestrighthererightnow"
 VARIANTS = [KeyView]
 EXPIRE_SECONDS = 8 * 60  # unclaimed chests are deleted after this long
 
@@ -29,7 +29,7 @@ class Chest(discord.Cog):
     async def on_message(self, message: discord.Message):
         if message.author.bot:
             return
-
+        
         if message.channel.id != Channels.GENERAL:
             return
 
