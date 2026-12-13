@@ -15,9 +15,9 @@ There are no tests or linter configured. Run from the repo root: paths like `db/
 ## Architecture
 
 - **Cog auto-loading**: `main.py` loads every `.py` under `cogs/` (recursively, skipping `_`-prefixed files) as a py-cord extension. A new command is just a new file with a `Cog` and a `setup(bot)` function; no registration needed.
-- **Hot reload**: `/dev reload` (owner only, `OWNER` env) reloads `lib.*` modules (except `lib.database`, to keep the SQLite connection) and then all cogs. Keep this in mind when adding shared state to `lib/`.
+- **Hot reload**: `!dev reload` (owner only, `OWNER` env) reloads `lib.*` modules (except `lib.database`, to keep the SQLite connection) and then all cogs. Keep this in mind when adding shared state to `lib/`.
 - **Database**: `lib/database.py` opens a single module-level sqlite3 connection (`db/db.sqlite3`) on import. Functions are sync and wrapped with `@can_commit` (commit on success, rollback on exception). Users are created lazily via `add_user`/`get_user`. Balance types are `wallet` and `bank`.
-- **Migrations**: SQL files in `db/migrations/` applied in filename order (`000_INIT.sql`, ...) by `/dev migrate`, tracked in `schema_migrations`. Schema changes must be a new file, never an edit to an applied one.
+- **Migrations**: SQL files in `db/migrations/` applied in filename order (`000_INIT.sql`, ...) by `!dev migrate`, tracked in `schema_migrations`. Schema changes must be a new file, never an edit to an applied one.
 - **Games**: `lib/jobs/` holds `/work` minigames; `lib/chests/` holds chest variants (UI via py-cord `DesignerView` components) used by `cogs/events/chest.py`, which spawns chests from channel activity or a secret code.
 - **`/beg`** sends the player's plea to Groq (`GROQ` env) and expects JSON back.
 

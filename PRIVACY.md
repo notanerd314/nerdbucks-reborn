@@ -12,7 +12,7 @@ Use of NerdBucks is also subject to Discord's [Terms of Service](https://discord
 - **Gameplay data**: wallet and bank balances, join date, command cooldown timestamps, and the items in your inventory.
 
 **Processed but not stored:**
-- **Message content**: NerdBucks reads message content only to check whether a message matches an in-game chest code. Messages are compared in memory, then discarded. They are not stored, logged, or shared.
+- **Message content**: NerdBucks reads message content only to check whether a message matches an in-game chest code or a developer command prefix (`!dev`, owner only). Messages are compared in memory, then discarded. They are not stored, logged, or shared.
 
 NerdBucks does not store usernames, avatars, or any other Discord data.
 

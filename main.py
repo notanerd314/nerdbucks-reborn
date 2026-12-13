@@ -1,4 +1,5 @@
 import discord
+from discord.ext import commands
 import os
 import importlib
 import sys
@@ -13,7 +14,8 @@ OWNER = int(os.getenv("OWNER", "0"))
 
 intents = discord.Intents.default()
 intents.message_content = True
-bot = discord.Bot(intents=intents)
+PREFIX = "!"  # developer commands: !dev reload, !dev migrate, !dev reset-cooldowns
+bot = commands.Bot(command_prefix=PREFIX, intents=intents, help_command=None)
 
 # Bot loader
 def get_extensions():
@@ -60,80 +62,76 @@ def reload_all():
     reload_cogs()
 
 
-# Developer command group
-dev = discord.SlashCommandGroup("dev", "Developer commands")
+# Developer commands (prefix, owner only). They work in any channel or DM.
+async def owner_only(ctx: commands.Context) -> bool:
+    if ctx.author.id == OWNER:
+        return True
 
-@dev.command(name="reload", description="Reload bot libraries and cogs")
-async def dev_reload(ctx: discord.ApplicationContext):
-    if ctx.author.id != OWNER:
-        await ctx.respond("return to this command if youre a dev", ephemeral=True)
+    await ctx.send("return to this command if youre a dev")
+    return False
+
+
+@bot.group(name="dev", invoke_without_command=True)
+async def dev(ctx: commands.Context):
+    if not await owner_only(ctx):
         return
 
-    await ctx.defer(ephemeral=True)
+    await ctx.send("subcommands: `reload`, `migrate`, `reset-cooldowns`")
+
+
+@dev.command(name="reload")
+async def dev_reload(ctx: commands.Context):
+    if not await owner_only(ctx):
+        return
 
     try:
         reload_all()
     except Exception as e:
         print(f"✗ Reload failed: {e}")
-        await ctx.followup.send(
-            f"Reload failed: `{type(e).__name__}: {e}`",
-            ephemeral=True,
-        )
+        await ctx.send(f"Reload failed: `{type(e).__name__}: {e}`")
         return
 
-    await ctx.followup.send("Libraries and cogs reloaded.", ephemeral=True)
+    await ctx.send("Libraries and cogs reloaded.")
 
 
-@dev.command(name="migrate", description="Run database migrations")
-async def dev_migrate(ctx: discord.ApplicationContext):
-    if ctx.author.id != OWNER:
-        await ctx.respond("return to this command if youre a dev", ephemeral=True)
+@dev.command(name="migrate")
+async def dev_migrate(ctx: commands.Context):
+    if not await owner_only(ctx):
         return
-
-    await ctx.defer(ephemeral=True)
 
     try:
         db.migrate()
     except Exception as e:
         print(f"✗ Migration failed: {e}")
-        await ctx.followup.send(
-            f"Migration failed: `{type(e).__name__}: {e}`",
-            ephemeral=True,
-        )
+        await ctx.send(f"Migration failed: `{type(e).__name__}: {e}`")
         return
 
-    await ctx.followup.send("database migrations completed.", ephemeral=True)
+    await ctx.send("database migrations completed.")
 
 
 @dev.command(name="reset-cooldowns")
-async def dev_reset_cooldowns(ctx: discord.ApplicationContext):
-    if ctx.author.id != OWNER:
-        await ctx.respond(
-            "return to this command if youre a dev",
-            ephemeral=True,
-        )
+async def dev_reset_cooldowns(ctx: commands.Context):
+    if not await owner_only(ctx):
         return
-
-    await ctx.defer(ephemeral=True)
 
     try:
         with db._conn:
             db._conn.execute("DELETE FROM cooldowns")
     except Exception as e:
         print(f"✗ Cooldown reset failed: {e}")
-        await ctx.followup.send(
-            f"Cooldown reset failed: `{type(e).__name__}: {e}`",
-            ephemeral=True,
-        )
+        await ctx.send(f"Cooldown reset failed: `{type(e).__name__}: {e}`")
         return
 
-    await ctx.followup.send(
-        "successfully reset all cooldowns.",
-        ephemeral=True,
-    )
+    await ctx.send("successfully reset all cooldowns.")
 
 
-bot.add_application_command(dev)
+@bot.event
+async def on_command_error(ctx: commands.Context, error: commands.CommandError):
+    # Ignore other "!something" messages that aren't ours.
+    if isinstance(error, commands.CommandNotFound):
+        return
+
+    raise error
 
 
 # Load cogs

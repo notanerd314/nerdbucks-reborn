@@ -24,9 +24,9 @@ Random chests also spawn in chat (see [cogs/events/chest.py](cogs/events/chest.p
 
 | Command | Description |
 | --- | --- |
-| `/dev reload` | Hot-reload libraries and cogs |
-| `/dev migrate` | Run pending database migrations |
-| `/dev reset-cooldowns` | Clear all cooldowns |
+| `!dev reload` | Hot-reload libraries and cogs |
+| `!dev migrate` | Run pending database migrations |
+| `!dev reset-cooldowns` | Clear all cooldowns |
 
 ## Setup
 
@@ -47,10 +47,10 @@ GROQ=your-groq-api-key
 ```
 
 - `TOKEN`: Discord bot token (required)
-- `OWNER`: user ID allowed to run `/dev` commands
+- `OWNER`: user ID allowed to run `!dev` commands (prefix, work in any channel or DM)
 - `GROQ`: API key used by `/beg`
 
-Run the bot, then use `/dev migrate` once to create the database tables:
+Run the bot, then use `!dev migrate` once to create the database tables:
 
 ```sh
 python main.py
@@ -59,7 +59,7 @@ python main.py
 ## Project structure
 
 ```
-main.py          Bot entry point, cog loader, /dev commands
+main.py          Bot entry point, cog loader, !dev commands
 cogs/            One file per slash command; cogs/events/ for event listeners
 lib/             Shared code: database, constants, utilities
 lib/jobs/        /work minigames
@@ -71,7 +71,7 @@ Every `.py` file under `cogs/` is loaded automatically as an extension (files st
 
 ## Contributing
 
-Schema changes go in `db/migrations/` as SQL files, applied in filename order by `/dev migrate`.
+Schema changes go in `db/migrations/` as SQL files, applied in filename order by `!dev migrate`.
 
 ## Legal
 
