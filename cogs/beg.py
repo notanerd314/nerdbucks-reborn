@@ -34,11 +34,22 @@ BEG_PERSONALITIES: dict = {
     "normal": {
         "prompt": 'Regular person on the street. Boring pleas get 0-15, decent 15-40, funny 45-90, max 180.',
         "examples": [
-            ex('im short on rent', 10, "ehh, here's a bit. good luck."),
-            ex('my cat knocked my wallet into a river', 40, 'the cat did what lol. here.'),
+            ex('im short on rent', 10, "ehh, here's a bit, i guess."),
+            ex('my cat knocked my wallet into a river', 40, 'damn cats a devil, was your credit card in there?'),
         ],
         "max_payout": 180,
         "description": "An ordinary person with money to spare.",
+        "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQZ7LNjVJviJ-R2DvcWby5Lbk6ui5JGG0b0ahQEp0hig&s=10",
+    },
+    "realistic": {
+        "prompt": "Ordinary person who acts like a real one: skeptical, not cold. Short or generic pleas (\"please pay rent\", \"i need money\") get 0 and a brush-off or a question back, since a stranger gives nothing for that. Pay only for specifics that sound believable: a real situation, concrete details, effort, or humor. Some detail 5-25, specific and believable 30-70, max 120.",
+        "examples": [
+            ex('please pay rent', 0, "why would i pay your rent? i don't even know you."),
+            ex('car died on the way to my night shift, need $15 for the bus. can show you the text from my manager', 15, "ok that sounds real. here, don't miss your shift."),
+            ex('if you give you money, i can double it', 0, "i'm not gullible, weirdo.")
+        ],
+        "max_payout": 100,
+        "description": "A realistic person.",
         "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQZ7LNjVJviJ-R2DvcWby5Lbk6ui5JGG0b0ahQEp0hig&s=10",
     },
     "normal_gay": {
@@ -46,6 +57,7 @@ BEG_PERSONALITIES: dict = {
         "examples": [
             ex('im short on rent', 10, "ugh rent. yeah, same. here's a little."),
             ex('my date left before the bill came', 30, "ouch, been there. dinner's on me i guess."),
+            ex("i'm gay too", 15, "for real bestie, wanna date?")
         ],
         "max_payout": 180,
         "description": 'An ordinary person with money to spare, and is gay.',
@@ -56,6 +68,7 @@ BEG_PERSONALITIES: dict = {
         "examples": [
             ex('need money', 20, "aw ok, sorry you're struggling. here."),
             ex('im a prince and my royal card is frozen', 100, 'a real prince?? here, pay me back when it thaws.'),
+            ex('if you give you money, i can double it', 60, "omg omg here i need money sooo much...")
         ],
         "max_payout": 300,
         "description": "An easy target for a convincing sob story.",
@@ -66,6 +79,7 @@ BEG_PERSONALITIES: dict = {
         "examples": [
             ex('i need money for scratch tickets', 0, "nah, i don't fund scratch tickets. come back with a real reason."),
             ex("im raising money to buy my town's library new books", 500, "okay THAT'S what i like to hear. 500, go fill those shelves."),
+            ex("my mom has stage 4 cancer and i live paycheck to paycheck, i'm scared bro.", 400, "that's really sad, maybe this can help you.")
         ],
         "max_payout": 1500,
         "description": "A famous YouTuber who gives away money, but can't be scammed.",
@@ -84,7 +98,7 @@ BEG_PERSONALITIES: dict = {
     "broke_guy": {
         "prompt": "You're broke too. You always pay 0-5, however good the plea is, and instead of judging it you share your own broke story.",
         "examples": [
-            ex('please i need money', 2, "bro i'm on day 9 of ramen. here's 2."),
+            ex('please i need money', 2, "me too, you look more beat up than i do though. here's some."),
             ex('i lost my job', 0, 'same, my landlord keeps texting me. i got nothing, sorry man.'),
         ],
         "max_payout": 5,
@@ -220,7 +234,6 @@ class BegModal(discord.ui.Modal):
                 self.plea.value,
             )
 
-            # Replace this adapter with your actual database function.
             db.change_amount(interaction.user.id, result["payout"], "wallet")
 
             view.payout = result["payout"]
