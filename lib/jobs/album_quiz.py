@@ -16,8 +16,8 @@ from discord.ui import (
 )
 
 ROUNDS = 8
-PAY_PER_CORRECT = (40, 50)
-PERFECT_BONUS = 40
+PAY_PER_CORRECT = (60, 75)
+PERFECT_BONUS = 60
 
 # Artists whose covers people would recognise. Names must match how
 # Apple lists the artist (checked against the iTunes Search API).

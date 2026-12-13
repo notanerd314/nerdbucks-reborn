@@ -17,8 +17,8 @@ from discord.ui import (
 # Friendlier OpenTDB categories: general knowledge, film, music, TV,
 # video games, sports, geography, history.
 CATEGORIES = [9, 11, 12, 14, 15, 21, 22, 23]
-PAY_PER_CORRECT = (60, 90)
-PERFECT_BONUS = 100
+PAY_PER_CORRECT = (90, 135)
+PERFECT_BONUS = 150
 
 
 def fetch_questions(amount: int = 5) -> list[dict[str, str | list[str]]]:

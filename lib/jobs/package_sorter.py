@@ -15,8 +15,8 @@ import json
 with open("lib/jobs/package_sorter.json", "r") as f:
     ITEMS = json.load(f)
 
-PAY_PER_CORRECT = (35, 50)
-PENALTY_PER_WRONG = (20, 30)
+PAY_PER_CORRECT = (55, 75)
+PENALTY_PER_WRONG = (30, 45)
 
 
 class PackageSorterView(DesignerView):

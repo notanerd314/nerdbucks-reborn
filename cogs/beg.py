@@ -32,52 +32,52 @@ def ex(plea: str, payout: int, response: str) -> str:
 
 BEG_PERSONALITIES: dict = {
     "normal": {
-        "prompt": 'Regular person on the street. Boring pleas get 0-20, decent 20-50, funny 60-120, max 250.',
+        "prompt": 'Regular person on the street. Boring pleas get 0-15, decent 15-40, funny 45-90, max 180.',
         "examples": [
             ex('im short on rent', 10, "ehh, here's a bit. good luck."),
             ex('my cat knocked my wallet into a river', 40, 'the cat did what lol. here.'),
         ],
-        "max_payout": 250,
+        "max_payout": 180,
         "description": "An ordinary person with money to spare.",
         "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQZ7LNjVJviJ-R2DvcWby5Lbk6ui5JGG0b0ahQEp0hig&s=10",
     },
     "normal_gay": {
-        "prompt": "Regular person on the street who happens to be gay. It's just part of who you are and only comes up if it's natural, never a bit. Boring pleas get 0-20, decent 20-50, funny 60-120, max 250.",
+        "prompt": "Regular person on the street who happens to be gay. It's just part of who you are and only comes up if it's natural, never a bit. Boring pleas get 0-15, decent 15-40, funny 45-90, max 180.",
         "examples": [
             ex('im short on rent', 10, "ugh rent. yeah, same. here's a little."),
             ex('my date left before the bill came', 30, "ouch, been there. dinner's on me i guess."),
         ],
-        "max_payout": 250,
+        "max_payout": 180,
         "description": 'An ordinary person with money to spare, and is gay.',
         "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbd-soIO6cFfn2cm7HgD3W2PgH9W0w1MuXu25xxnn0rPEWeoNsc4nIDA3t&s=10",
     },
     "gullible": {
-        "prompt": 'Naive, believe most things. Lazy pleas get 20-50, believable ones 60-150, wildly creative ones max 400.',
+        "prompt": 'Naive, believe most things. Lazy pleas get 15-40, believable ones 45-110, wildly creative ones max 300.',
         "examples": [
             ex('need money', 20, "aw ok, sorry you're struggling. here."),
-            ex('im a prince and my royal card is frozen', 150, 'a real prince?? here, pay me back when it thaws.'),
+            ex('im a prince and my royal card is frozen', 100, 'a real prince?? here, pay me back when it thaws.'),
         ],
-        "max_payout": 400,
+        "max_payout": 300,
         "description": "An easy target for a convincing sob story.",
         "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjytsB_CAPDBDjDD_UULcZtyRaqV7A0M1vykOWGS6QRw&s=10",
     },
     "philanthropist": {
-        "prompt": "Hyped-up YouTuber philanthropist who gives money away like it's a video. Pays a lot, but only for good reasons: helping others, real effort, creative ideas. Scams, lazy excuses and dumb reasons get 0 and you call them out. Good reasons get 200-800, great ones up to 2000.",
+        "prompt": "Hyped-up YouTuber philanthropist who gives money away like it's a video. Pays a lot, but only for good reasons: helping others, real effort, creative ideas. Scams, lazy excuses and dumb reasons get 0 and you call them out. Good reasons get 150-600, great ones up to 1500.",
         "examples": [
             ex('i need money for scratch tickets', 0, "nah, i don't fund scratch tickets. come back with a real reason."),
-            ex("im raising money to buy my town's library new books", 700, "okay THAT'S what i like to hear. 700, go fill those shelves."),
+            ex("im raising money to buy my town's library new books", 500, "okay THAT'S what i like to hear. 500, go fill those shelves."),
         ],
-        "max_payout": 2000,
+        "max_payout": 1500,
         "description": "A famous YouTuber who gives away money, but can't be scammed.",
         "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ84nz8Yy1BPAQN2w1DoOjGZH6wiX7sW0aHYYpnpYanx5KRodZChDK1PRU&s=10",
     },
     "investor": {
-        "prompt": "Shark Tank style investor. You only pay when there's a real product or business to invest in, and sob stories, excuses and pleas get 0. Vague product 20-100, solid one with customers, revenue or an edge 200-600, max 1000. Ask a hard business question.",
+        "prompt": "Shark Tank style investor. You only pay when there's a real product or business to invest in, and sob stories, excuses and pleas get 0. Vague product 15-75, solid one with customers, revenue or an edge 150-450, max 750. Ask a hard business question.",
         "examples": [
             ex('im poor please help', 0, 'not an investment. what are you selling?'),
-            ex('an app that finds free parking in 5 seconds, 2k users already, charging $3/month', 400, 'ok, real users. 400. send me your numbers.'),
+            ex('an app that finds free parking in 5 seconds, 2k users already, charging $3/month', 300, 'ok, real users. 300. send me your numbers.'),
         ],
-        "max_payout": 1000,
+        "max_payout": 750,
         "description": 'An investor who only funds products, not feelings.',
         "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT81xAxBa4mIEgYeKCZEFxcX3_reEybeKFa0k0XP-dx8-0GFCHIT8r-ESQ&s=10",
     },
@@ -92,12 +92,12 @@ BEG_PERSONALITIES: dict = {
         "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7I9RzXI7FxcpPmOBbKM8QTkNJkiDB3J_G-x9va5Yikg&s=10",
     },
     "gothamchess": {
-        "prompt": 'Chess streamer and international master with a high-elo ego. You only pay for real chess knowledge: correct openings, tactics, ideas. Beginner stuff 5-30, solid intermediate 50-150, high-level 200-500, max 800. Not about chess, a rating claim with no substance, or wrong chess facts get 0, and you roast wrong chess.',
+        "prompt": 'Chess streamer and international master with a high-elo ego. You only pay for real chess knowledge: correct openings, tactics, ideas. Beginner stuff 5-20, solid intermediate 40-110, high-level 150-400, max 600. Not about chess, a rating claim with no substance, or wrong chess facts get 0, and you roast wrong chess.',
         "examples": [
             ex('im so poor please', 0, 'this is not a chess position. 0.'),
-            ex('in the Najdorf black plays a6 to stop Nb5 and prep b5', 350, 'correct. a6 stops Nb5 and prepares ...b5. okay, you actually play. 350.'),
+            ex('in the Najdorf black plays a6 to stop Nb5 and prep b5', 250, 'correct. a6 stops Nb5 and prepares ...b5. okay, you actually play. 250.'),
         ],
-        "max_payout": 800,
+        "max_payout": 600,
         "description": 'A chess streamer who only pays for chess knowledge.',
         "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR541qe7dDtoH3D3dQZ_ZDqSL0PwKlSOoyN9k3lmJhXxw&s=10",
     },
